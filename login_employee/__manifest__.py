@@ -17,6 +17,9 @@ NIK password resets use an email OTP to change only the employee login
 password; the Email option uses Odoo's standard reset.
     """,
     'license': 'LGPL-3',
+    'images': [
+        'images/cover.png',
+    ],
     'depends': ['auth_signup', 'hr', 'mail', 'web'],
     'data': [
         'views/hr_employee_views.xml',

@@ -1,0 +1,231 @@
+
+<section class="container mt-4">
+    <div class="text-center mb-4">
+        <img src="icon.png" alt="Employee NIK Login"
+             style="max-width:120px;"/>
+        <h1 class="mt-3">Employee NIK Login</h1>
+        <h4 class="text-muted">
+            Secure Employee Authentication for Odoo 20
+        </h4>
+        <p>
+            Allow employees to sign in using their National
+            Identification Number (NIK) and dedicated employee password.
+        </p>
+    </div>
+
+    <div class="text-center mb-4">
+        <span class="badge badge-primary">Odoo 20.0</span>
+        <span class="badge badge-success">LGPL-3</span>
+        <span class="badge badge-info">Python 3</span>
+    </div>
+
+    <hr/>
+
+    <h2>Overview</h2>
+    <p>
+        Employee NIK Login allows employees to authenticate to Odoo
+        using their NIK and employee login password instead of their
+        standard Odoo username and password.
+    </p>
+    <p>
+        The module introduces dedicated employee credentials,
+        securely stores passwords using PBKDF2-SHA256 hashing,
+        and connects employee authentication to the associated
+        Odoo user through <code>hr.employee.user_id</code>.
+    </p>
+    <p>
+        Multiple employees can share one Odoo user. The first active
+        employee in the active company is selected as the default
+        employee for that user.
+    </p>
+
+    <h2 class="mt-4">Key Features</h2>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <h4>NIK Authentication</h4>
+            <p>
+                Login using employee NIK through the standard
+                Odoo login page or the dedicated employee login page.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h4>Independent Password</h4>
+            <p>
+                Employee passwords are independent from Odoo user
+                passwords and stored using PBKDF2-SHA256 with
+                600,000 iterations.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h4>Email OTP Password Reset</h4>
+            <p>
+                Reset employee passwords using a 4-digit email OTP,
+                valid for 10 minutes, with a maximum of 5 attempts.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h4>Multiple Employees per User</h4>
+            <p>
+                Multiple employee records can be associated with
+                one Odoo user.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h4>Employee Navbar</h4>
+            <p>
+                Displays the employee name and a live clock.
+                Company switching is hidden during employee sessions.
+            </p>
+        </div>
+        <div class="col-md-6 mb-3">
+            <h4>NIK Validation</h4>
+            <p>
+                Ensures populated NIK values are unique.
+                Empty NIK values are allowed.
+            </p>
+        </div>
+    </div>
+
+    <hr/>
+
+    <h2>Getting Started</h2>
+    <h4>1. Configure Employee NIK</h4>
+    <p>
+        Open Employees, select an employee, and navigate to
+        the Employee Login tab. Enter a unique NIK.
+    </p>
+    <div class="text-center mb-4">
+        <img src="images/1.%20mengisi%20format%20wajib%20nik.png"
+             class="img-fluid" alt="Configure employee NIK"/>
+    </div>
+
+    <h4>2. Link an Odoo User</h4>
+    <p>
+        Make sure the employee is connected to an active Odoo user.
+        This user will be used for the employee's Odoo session.
+    </p>
+    <div class="text-center mb-4">
+        <img src="images/2.%20mengisi%20format%20wajib%20user.png"
+             class="img-fluid" alt="Configure employee user"/>
+    </div>
+
+    <h4>3. Employee Login</h4>
+    <p>
+        Open <code>/employee/login</code> or the standard
+        Odoo login page. Enter the employee NIK and password.
+    </p>
+    <div class="text-center mb-4">
+        <img src="images/2.%20mengisi%20nik%20pasword%20login.png"
+             class="img-fluid" alt="Employee login"/>
+    </div>
+    <div class="text-center mb-4">
+        <img src="images/3.%20informasi%20login%20berhasil.png"
+             class="img-fluid" alt="Successful employee login"/>
+    </div>
+
+    <h2 class="mt-4">Password Recovery with Email OTP</h2>
+    <p>
+        Employees can recover their employee login password
+        using their NIK and registered work email address.
+    </p>
+
+    <h4>1. Open Password Recovery</h4>
+    <div class="text-center mb-3">
+        <img src="images/4.%20reset%20password%20nik.png"
+             class="img-fluid" alt="NIK password recovery"/>
+    </div>
+
+    <h4>2. Enter Employee NIK</h4>
+    <div class="text-center mb-3">
+        <img src="images/5.%20isi%20nik%20yang%20lupa.png"
+             class="img-fluid" alt="Enter employee NIK"/>
+    </div>
+
+    <h4>3. Receive OTP by Email</h4>
+    <p>
+        A four-digit OTP is sent to the employee's registered
+        work email. The OTP expires after 10 minutes.
+    </p>
+    <div class="text-center mb-3">
+        <img src="images/6.%20inbox%20otp.png"
+             class="img-fluid" alt="Email OTP"/>
+    </div>
+
+    <h4>4. Verify OTP</h4>
+    <p>
+        Enter the OTP. After five incorrect attempts,
+        the OTP is invalidated and a new request is required.
+    </p>
+    <div class="text-center mb-3">
+        <img src="images/7.%20verify%20OTP.png"
+             class="img-fluid" alt="Verify OTP"/>
+    </div>
+
+    <h4>5. Set a New Password</h4>
+    <p>
+        The new password must contain at least 8 characters
+        and match the confirmation field.
+    </p>
+    <div class="text-center mb-3">
+        <img src="images/8.%20Input%20new%20password.png"
+             class="img-fluid" alt="Set new password"/>
+    </div>
+
+    <h4>6. Password Updated Successfully</h4>
+    <div class="text-center mb-3">
+        <img src="images/9.%20update%20password%20berhasil.png"
+             class="img-fluid" alt="Password updated"/>
+    </div>
+
+    <h4>7. Login with the New Password</h4>
+    <div class="text-center mb-3">
+        <img src="images/10.%20login%20ulang%20dengan%20password%20baru.png"
+             class="img-fluid" alt="Login with new password"/>
+    </div>
+
+    <hr/>
+
+    <h2>Security</h2>
+    <ul>
+        <li>PBKDF2-SHA256 password hashing with 600,000 iterations.</li>
+        <li>Random 16-byte password salt.</li>
+        <li>Constant-time hash comparison using hmac.compare_digest.</li>
+        <li>Four-digit cryptographically random OTP.</li>
+        <li>OTP is stored as a hash and expires after 10 minutes.</li>
+        <li>Maximum of 5 OTP verification attempts.</li>
+        <li>OTP verification sessions expire after 600 seconds.</li>
+        <li>Password minimum length: 8 characters.</li>
+        <li>CSRF protection on employee logout.</li>
+    </ul>
+
+    <h2>Requirements</h2>
+    <ul>
+        <li>Odoo 20.0</li>
+        <li>auth_signup</li>
+        <li>hr</li>
+        <li>mail</li>
+        <li>web</li>
+        <li>Configured outgoing mail server for OTP delivery.</li>
+    </ul>
+
+    <h2>Installation</h2>
+    <ol>
+        <li>Copy the <code>login_employee</code> module into your Odoo addons directory.</li>
+        <li>Update the Apps List.</li>
+        <li>Search for Employee NIK Login.</li>
+        <li>Install the module.</li>
+        <li>Configure outgoing email and the system parameter <code>email_from</code>.</li>
+    </ol>
+
+    <hr/>
+
+    <div class="text-center mt-4 mb-4">
+        <h3>Employee NIK Login</h3>
+        <p>
+            Simplify employee access with secure NIK-based
+            authentication and email OTP password recovery.
+        </p>
+        <p><strong>Developed and maintained by Mas sepul</strong></p>
+        <p>License: LGPL-3</p>
+    </div>
+</section>
