@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_employee_login" model="ir.ui.view">
+        <field name="name">hr.employee.form.employee.login</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Employee Login" name="employee_login"
+                      groups="hr.group_hr_manager">
+                    <group>
+                        <field name="employee_nik"/>
+                        <field name="employee_login_password"
+                               widget="password"/>
+                    </group>
+                    <div class="text-muted">
+                        The password is stored as a one-way hash. Setting a new
+                        password replaces the previous one.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

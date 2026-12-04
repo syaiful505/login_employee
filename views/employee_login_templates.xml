@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="employee_login" name="Employee Login">
+        <html>
+            <head>
+                <title>Employee Login</title>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            </head>
+            <body class="bg-light">
+                <main class="container py-5" style="max-width: 480px;">
+                    <h1 class="h3 mb-4">Employee Login</h1>
+                    <div t-if="error" class="alert alert-danger" role="alert">
+                        <t t-esc="error"/>
+                    </div>
+                    <form action="/employee/login" method="post">
+                        <input type="hidden" name="csrf_token"
+                               t-att-value="request.csrf_token()"/>
+                        <div class="mb-3">
+                            <label for="nik" class="form-label">NIK</label>
+                            <input id="nik" name="nik" type="text"
+                                   class="form-control" required="required"
+                                   autocomplete="username"/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input id="password" name="password" type="password"
+                                   class="form-control" required="required"
+                                   autocomplete="current-password"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            Log in
+                        </button>
+                    </form>
+                    <p class="mt-3 mb-0">
+                        <a href="/web/reset_password">Forgot your password?</a>
+                    </p>
+                </main>
+            </body>
+        </html>
+    </template>
+
+    <template id="employee_home" name="Employee Home">
+        <html>
+            <head>
+                <title>Employee Portal</title>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            </head>
+            <body class="bg-light">
+                <main class="container py-5" style="max-width: 640px;">
+                    <h1 class="h3">Welcome, <t t-esc="employee_name"/>.</h1>
+                    <dl class="row mt-4">
+                        <dt class="col-sm-3">Employee ID</dt>
+                        <dd class="col-sm-9"><t t-esc="employee_id"/></dd>
+                        <dt class="col-sm-3">NIK</dt>
+                        <dd class="col-sm-9"><t t-esc="employee_nik"/></dd>
+                    </dl>
+                    <form action="/employee/logout" method="post">
+                        <input type="hidden" name="csrf_token"
+                               t-att-value="request.csrf_token()"/>
+                        <button class="btn btn-outline-secondary" type="submit">
+                            Log out
+                        </button>
+                    </form>
+                </main>
+            </body>
+        </html>
+    </template>
+
+    <template id="auth_signup_reset_password_identifier"
+              inherit_id="auth_signup.reset_password">
+        <xpath expr="//div[hasclass('field-login')]" position="before">
+            <div class="mb-3" t-if="not token and reset_stage == 'request'">
+                <label for="reset_method" class="col-form-label">
+                    Reset using
+                </label>
+                <select id="reset_method" name="reset_method" class="form-select">
+                    <option value="nik"
+                            t-att-selected="'selected' if reset_method == 'nik' else None">
+                        NIK
+                    </option>
+                    <option value="email"
+                            t-att-selected="'selected' if reset_method == 'email' else None">
+                        Email
+                    </option>
+                </select>
+            </div>
+            <p t-if="otp_notice" class="alert alert-info" role="status">
+                <t t-out="otp_notice"/>
+            </p>
+        </xpath>
+        <xpath expr="//div[hasclass('field-login')]"
+               position="replace">
+            <div t-if="not token and reset_stage == 'request'"
+                 class="mb-3 field-login">
+                <label t-if="reset_method == 'nik'" for="login"
+                       class="col-form-label">NIK</label>
+                <label t-else="" for="login" class="col-form-label">Email</label>
+                <input type="text" name="login" t-att-value="login" id="login"
+                       class="form-control" autofocus="autofocus" required="required"
+                       autocapitalize="off"/>
+            </div>
+            <div t-elif="not token and reset_method == 'nik' and reset_stage == 'verify'"
+                 class="mb-3 field-login">
+                <input type="hidden" name="login" t-att-value="login"/>
+                <label for="otp" class="col-form-label">4-digit OTP</label>
+                <input id="otp" name="otp" type="text" class="form-control"
+                       inputmode="numeric" pattern="[0-9]{4}" maxlength="4"
+                       autocomplete="one-time-code" required="required"/>
+                <a class="btn btn-link btn-sm px-0" href="/web/reset_password">
+                    Request another OTP
+                </a>
+            </div>
+            <div t-elif="not token and reset_method == 'nik' and reset_stage == 'update'"
+                 class="mb-3 field-login">
+                <input type="hidden" name="login" t-att-value="login"/>
+                <label for="new_password" class="col-form-label">
+                    New employee password
+                </label>
+                <input id="new_password" name="new_password" type="password"
+                       class="form-control mb-2" required="required"
+                       minlength="8" autocomplete="new-password"/>
+                <label for="confirm_password" class="col-form-label">
+                    Confirm password
+                </label>
+                <input id="confirm_password" name="confirm_password"
+                       type="password" class="form-control" required="required"
+                       minlength="8" autocomplete="new-password"/>
+                <a class="btn btn-link btn-sm px-0" href="/web/reset_password">
+                    Start again
+                </a>
+            </div>
+        </xpath>
+        <xpath expr="//input[@name='csrf_token']" position="after">
+            <input t-if="not token and reset_stage != 'request'"
+                   type="hidden" name="reset_stage" t-att-value="reset_stage"/>
+            <input t-if="not token and reset_stage != 'request'"
+                   type="hidden" name="reset_method" value="nik"/>
+        </xpath>
+        <xpath expr="//button[@type='submit']" position="replace">
+            <button t-if="not token and reset_method == 'nik' and reset_stage == 'verify'"
+                    type="submit" class="btn btn-primary">
+                Verify OTP
+            </button>
+            <button t-elif="not token and reset_method == 'nik' and reset_stage == 'update'"
+                    type="submit" class="btn btn-primary">
+                Update password
+            </button>
+            <button t-else="" type="submit" class="btn btn-primary">
+                Reset Password
+            </button>
+        </xpath>
+    </template>
+
+    <template id="employee_reset_success_popup" inherit_id="web.login">
+        <xpath expr="//div[@id='oe_structure_login_top']" position="after">
+            <script t-if="employee_reset_success">
+                window.alert("Password berhasil direset.");
+            </script>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="login_employee.EmployeeNavbarInfo">
+        <div class="o_nav_entry o_employee_navbar_info" role="status"
+             style="color: var(--NavBar-entry-color, #ffffff);">
+            <span class="o_employee_navbar_name text-truncate"
+                  t-out="this.employeeName"/>
+            <span class="o_employee_navbar_datetime ms-2"
+                  t-out="this.currentDateTime"/>
+        </div>
+    </t>
+</templates>
