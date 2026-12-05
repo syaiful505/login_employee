@@ -18,7 +18,7 @@ password; the Email option uses Odoo's standard reset.
     """,
     'license': 'LGPL-3',
     'images': [
-        'images/cover.png',
+        'images/cover.png',,
     ],
     'depends': ['auth_signup', 'hr', 'mail', 'web'],
     'data': [
